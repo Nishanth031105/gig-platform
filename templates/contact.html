@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh; background: var(--bg-secondary);">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: var(--space-12);">
+            <h1 style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">Get In Touch</h1>
+            <p style="font-size: var(--text-xl); color: var(--text-secondary);">
+                We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12);">
+            <!-- Contact Form -->
+            <div class="card" style="padding: var(--space-8);">
+                <h2 style="margin-bottom: var(--space-6);">Send us a Message</h2>
+                <form method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-input" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-input" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-input" name="subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div>
+                <div class="card" style="padding: var(--space-8); margin-bottom: var(--space-6);">
+                    <h3 style="margin-bottom: var(--space-6);">Contact Information</h3>
+
+                    <div style="display: flex; gap: var(--space-4); margin-bottom: var(--space-6);">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--primary-100); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-size: var(--text-xl);">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: var(--space-2);">Email</h4>
+                            <p style="color: var(--text-secondary);">support@gigworks.com</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: var(--space-4); margin-bottom: var(--space-6);">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--secondary-100); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--secondary-600); font-size: var(--text-xl);">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: var(--space-2);">Phone</h4>
+                            <p style="color: var(--text-secondary);">+91 1800-123-4567</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: var(--space-4);">
+                        <div
+                            style="width: 50px; height: 50px; background: var(--accent-purple); opacity: 0.1; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--accent-purple); font-size: var(--text-xl);">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: var(--space-2);">Address</h4>
+                            <p style="color: var(--text-secondary);">123 Business Street, Tech City, TC 12345</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: var(--space-8);">
+                    <h3 style="margin-bottom: var(--space-4);">Business Hours</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--space-3);">Monday - Friday: 9:00 AM -
+                        6:00 PM</p>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--space-3);">Saturday: 10:00 AM - 4:00 PM
+                    </p>
+                    <p style="color: var(--text-secondary);">Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

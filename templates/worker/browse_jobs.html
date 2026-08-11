@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Jobs - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh; background: var(--bg-secondary);">
+    <div class="container">
+        <div style="margin-bottom: var(--space-8);">
+            <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-3);">
+                <i class="fas fa-search"></i> Available Jobs
+            </h1>
+            <p style="color: var(--text-secondary); font-size: var(--text-lg);">
+                Find your next opportunity from {{ jobs|length }} available gigs
+            </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="card" style="margin-bottom: var(--space-8); padding: var(--space-6);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4);">
+                <input type="text" id="searchJobs" class="form-input" placeholder="Search jobs..."
+                    onkeyup="filterJobs()">
+                <select id="filterCategory" class="form-input" onchange="filterJobs()">
+                    <option value="">All Categories</option>
+                    <option value="Registration Work">Registration Work</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Event Support">Event Support</option>
+                    <option value="Promotion Activities">Promotion Activities</option>
+                    <option value="Client Helping">Client Helping</option>
+                    <option value="Distribution Works">Distribution Works</option>
+                    <option value="Others">Others</option>
+                </select>
+                <select id="sortJobs" class="form-input" onchange="filterJobs()">
+                    <option value="newest">Newest First</option>
+                    <option value="payment">Highest Payment</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div id="jobsContainer" class="grid grid-cols-2 gap-6">
+            {% for job in jobs %}
+            <div class="job-card job-card-enhanced" data-category="{{ job.job_category }}"
+                data-payment="{{ job.payment_amount }}" data-date="{{ job.created_at }}">
+                <div style="margin-bottom: var(--space-4);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--space-3);">
+                        <h3 style="font-size: var(--text-xl); font-weight: var(--font-bold);">
+                            {{ job.job_title }}
+                        </h3>
+                        <span class="status-badge open">
+                            <i class="fas fa-circle" style="font-size: 6px;"></i> Open
+                        </span>
+                    </div>
+
+                    <div
+                        style="display: inline-block; padding: var(--space-1) var(--space-3); background: var(--primary-100); color: var(--primary-700); border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: var(--font-semibold); margin-bottom: var(--space-4);">
+                        {{ job.job_category }}
+                    </div>
+
+                    <p
+                        style="color: var(--text-secondary); margin-bottom: var(--space-4); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ job.description }}
+                    </p>
+
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4); font-size: var(--text-sm);">
+                        <div
+                            style="display: flex; align-items: center; gap: var(--space-2); color: var(--text-secondary);">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>{{ job.location_text }}</span>
+                        </div>
+                        <div
+                            style="display: flex; align-items: center; gap: var(--space-2); color: var(--text-secondary);">
+                            <i class="fas fa-calendar"></i>
+                            <span>{{ job.start_date.strftime('%b %d, %Y') if job.start_date else 'TBD' }}</span>
+                        </div>
+                        <div
+                            style="display: flex; align-items: center; gap: var(--space-2); color: var(--text-secondary);">
+                            <i class="fas fa-users"></i>
+                            <span>{{ job.workers_needed }} worker{{ 's' if job.workers_needed > 1 else '' }}</span>
+                        </div>
+                        <div
+                            style="display: flex; align-items: center; gap: var(--space-2); color: var(--accent-green); font-weight: var(--font-semibold);">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span>{{ job.payment_amount }}</span>
+                        </div>
+                    </div>
+
+                    {% if job.required_skills %}
+                    <div style="margin-bottom: var(--space-4);">
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+                            {% for skill in job.required_skills[:3] %}
+                            <span
+                                style="padding: var(--space-1) var(--space-2); background: var(--bg-tertiary); border-radius: var(--radius-md); font-size: var(--text-xs); color: var(--text-secondary);">
+                                {{ skill }}
+                            </span>
+                            {% endfor %}
+                            {% if job.required_skills|length > 3 %}
+                            <span
+                                style="padding: var(--space-1) var(--space-2); background: var(--bg-tertiary); border-radius: var(--radius-md); font-size: var(--text-xs); color: var(--text-secondary);">
+                                +{{ job.required_skills|length - 3 }} more
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <a href="{{ url_for('worker_job_detail', job_id=job.job_id) }}"
+                    class="btn btn-primary w-full btn-icon-text hover-glow">
+                    <i class="fas fa-briefcase"></i> Apply Now
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if not jobs %}
+        <div class="card" style="text-align: center; padding: var(--space-16);">
+            <i class="fas fa-briefcase"
+                style="font-size: var(--text-6xl); color: var(--text-tertiary); margin-bottom: var(--space-6);"></i>
+            <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-3);">No Jobs Available</h3>
+            <p style="color: var(--text-secondary);">Check back later for new opportunities!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .job-card {
+        transition: all var(--transition-base);
+        cursor: pointer;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function filterJobs() {
+        const searchTerm = document.getElementById('searchJobs').value.toLowerCase();
+        const category = document.getElementById('filterCategory').value;
+        const sortBy = document.getElementById('sortJobs').value;
+        const jobCards = Array.from(document.querySelectorAll('.job-card'));
+
+        // Filter
+        jobCards.forEach(card => {
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            const description = card.querySelector('p').textContent.toLowerCase();
+            const cardCategory = card.dataset.category;
+
+            const matchesSearch = title.includes(searchTerm) || description.includes(searchTerm);
+            const matchesCategory = !category || cardCategory === category;
+
+            card.style.display = (matchesSearch && matchesCategory) ? '' : 'none';
+        });
+
+        // Sort visible cards
+        const visibleCards = jobCards.filter(card => card.style.display !== 'none');
+
+        visibleCards.sort((a, b) => {
+            if (sortBy === 'payment') {
+                return parseFloat(b.dataset.payment) - parseFloat(a.dataset.payment);
+            } else {
+                return new Date(b.dataset.date) - new Date(a.dataset.date);
+            }
+        });
+
+        const container = document.getElementById('jobsContainer');
+        visibleCards.forEach(card => container.appendChild(card));
+    }
+</script>
+{% endblock %}

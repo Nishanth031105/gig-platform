@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Chat History - Admin - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section" style="min-height: 100vh; padding-top: 100px; background: var(--bg-secondary);">
+    <div class="container">
+        <!-- Header -->
+        <div style="margin-bottom: var(--space-8); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <a href="{{ url_for('admin_dashboard') }}"
+                    style="color: var(--primary-500); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4);">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-2);">
+                    <i class="fas fa-comments"></i> Chat History
+                </h1>
+                <p style="color: var(--text-secondary);">
+                    <span style="color: var(--secondary-500); font-weight: var(--font-semibold);">
+                        <i class="fas fa-user"></i> {{ client_name }}
+                    </span>
+                    <span style="margin: 0 var(--space-2);">↔</span>
+                    <span style="color: var(--primary-500); font-weight: var(--font-semibold);">
+                        <i class="fas fa-user"></i> {{ worker_name }}
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="card" style="max-width: 900px; margin: 0 auto;">
+            <div style="padding: var(--space-6);">
+                <h3
+                    style="font-size: var(--text-xl); margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 2px solid var(--border-color);">
+                    <i class="fas fa-history"></i> Conversation History
+                    <span
+                        style="font-size: var(--text-sm); color: var(--text-secondary); font-weight: normal; margin-left: var(--space-2);">
+                        ({{ messages|length }} messages)
+                    </span>
+                </h3>
+
+                <div style="max-height: 600px; overflow-y: auto; padding: var(--space-4);">
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div style="margin-bottom: var(--space-6); display: flex; align-items: start; gap: var(--space-3);">
+                        <!-- User Avatar -->
+                        <div style="flex-shrink: 0;">
+                            <div
+                                style="width: 40px; height: 40px; border-radius: 50%; background: {{ 'var(--secondary-100)' if message.sender.user_type == 'client' else 'var(--primary-100)' }}; color: {{ 'var(--secondary-700)' if message.sender.user_type == 'client' else 'var(--primary-700)' }}; display: flex; align-items: center; justify-content: center; font-weight: var(--font-semibold);">
+                                {{ message.sender.full_name[0]|upper }}
+                            </div>
+                        </div>
+
+                        <!-- Message Content -->
+                        <div style="flex: 1;">
+                            <div
+                                style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+                                <span
+                                    style="font-weight: var(--font-semibold); color: {{ 'var(--secondary-700)' if message.sender.user_type == 'client' else 'var(--primary-700)' }};">
+                                    {{ message.sender.full_name }}
+                                </span>
+                                <span class="badge"
+                                    style="background: {{ 'var(--secondary-100)' if message.sender.user_type == 'client' else 'var(--primary-100)' }}; color: {{ 'var(--secondary-700)' if message.sender.user_type == 'client' else 'var(--primary-700)' }};">
+                                    {{ message.sender.user_type|capitalize }}
+                                </span>
+                                <span style="font-size: var(--text-xs); color: var(--text-tertiary);">
+                                    {{ message.sent_at.strftime('%Y-%m-%d %H:%M') }}
+                                </span>
+                            </div>
+
+                            <div
+                                style="background: var(--bg-secondary); padding: var(--space-3); border-radius: var(--radius-lg); border-left: 3px solid {{ 'var(--secondary-500)' if message.sender.user_type == 'client' else 'var(--primary-500)' }};">
+                                {% if message.message_text %}
+                                <p style="margin: 0; color: var(--text-primary);">{{ message.message_text }}</p>
+                                {% endif %}
+
+                                {% if message.attachment_url %}
+                                <div style="margin-top: {{ 'var(--space-2)' if message.message_text else '0' }};">
+                                    {% if message.attachment_type == 'image' %}
+                                    <img src="{{ url_for('static', filename=message.attachment_url) }}" alt="Attachment"
+                                        style="max-width: 300px; border-radius: var(--radius-md); cursor: pointer;"
+                                        onclick="window.open(this.src, '_blank')">
+                                    {% elif message.attachment_type == 'voice' %}
+                                    <div
+                                        style="display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--bg-primary); border-radius: var(--radius-md);">
+                                        <i class="fas fa-microphone" style="color: var(--primary-500);"></i>
+                                        <audio controls style="max-width: 300px;">
+                                            <source src="{{ url_for('static', filename=message.attachment_url) }}"
+                                                type="audio/webm">
+                                            Your browser does not support the audio element.
+                                        </audio>
+                                    </div>
+                                    {% else %}
+                                    <a href="{{ url_for('static', filename=message.attachment_url) }}" target="_blank"
+                                        style="display: inline-flex; align-items: center; gap: var(--space-2); color: var(--primary-500); text-decoration: none;">
+                                        <i class="fas fa-paperclip"></i>
+                                        <span>{{ message.attachment_type|capitalize }} attachment</span>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div style="text-align: center; padding: var(--space-12); color: var(--text-secondary);">
+                        <i class="fas fa-comments"
+                            style="font-size: var(--text-4xl); opacity: 0.3; margin-bottom: var(--space-4);"></i>
+                        <p>No messages in this conversation yet.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .badge {
+        display: inline-block;
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-full);
+        font-size: var(--text-xs);
+        font-weight: var(--font-semibold);
+    }
+</style>
+{% endblock %}

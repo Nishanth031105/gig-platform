@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Rate Worker - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh; background: var(--bg-secondary);">
+    <div class="container" style="max-width: 800px;">
+        <!-- Header -->
+        <div style="margin-bottom: var(--space-8);">
+            <a href="{{ url_for('client_dashboard') }}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="card" style="padding: var(--space-10);">
+            <!-- Success Icon -->
+            <div style="text-align: center; margin-bottom: var(--space-8);">
+                <div
+                    style="width: 80px; height: 80px; background: var(--success-light); opacity: 0.2; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4); color: var(--success);">
+                    <i class="fas fa-check-circle" style="font-size: var(--text-4xl);"></i>
+                </div>
+                <h1 style="font-size: var(--text-3xl); margin-bottom: var(--space-2);">Work Completed Successfully!</h1>
+                <p style="color: var(--text-secondary); font-size: var(--text-lg);">Please rate your experience with the
+                    worker</p>
+            </div>
+
+            <!-- Job & Worker Info -->
+            <div
+                style="background: var(--bg-secondary); padding: var(--space-6); border-radius: var(--radius-xl); margin-bottom: var(--space-8);">
+                <div style="display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4);">
+                    <div
+                        style="width: 60px; height: 60px; border-radius: var(--radius-full); background: var(--primary-100); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-weight: var(--font-bold); font-size: var(--text-xl);">
+                        {{ worker.user.full_name[0] }}
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: var(--text-xl);">{{ worker.user.full_name }}</h3>
+                        <p style="color: var(--text-secondary); margin: 0; font-size: var(--text-sm);">{{ job.job_title
+                            }}</p>
+                    </div>
+                </div>
+                <div
+                    style="display: flex; gap: var(--space-6); color: var(--text-tertiary); font-size: var(--text-sm);">
+                    <span><i class="fas fa-briefcase"></i> {{ worker.total_jobs_completed }} jobs completed</span>
+                    {% if worker.average_rating and worker.average_rating > 0 %}
+                    <span><i class="fas fa-star" style="color: var(--warning);"></i> {{ worker.average_rating }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Rating Form -->
+            <form method="POST" action="{{ url_for('submit_rating', app_id=application.application_id) }}"
+                id="ratingForm">
+                <!-- Overall Rating -->
+                <div class="form-group">
+                    <label class="form-label" style="font-size: var(--text-lg); margin-bottom: var(--space-4);">
+                        <i class="fas fa-star"></i> Overall Rating *
+                    </label>
+                    <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-2);">
+                        <input type="radio" name="rating" value="1" id="star1" required style="display: none;">
+                        <input type="radio" name="rating" value="2" id="star2" required style="display: none;">
+                        <input type="radio" name="rating" value="3" id="star3" required style="display: none;">
+                        <input type="radio" name="rating" value="4" id="star4" required style="display: none;">
+                        <input type="radio" name="rating" value="5" id="star5" required style="display: none;">
+
+                        <div class="star-rating" style="display: flex; gap: var(--space-2);">
+                            <i class="fas fa-star star" data-rating="1"
+                                style="font-size: var(--text-4xl); color: var(--neutral-300); cursor: pointer; transition: all 0.2s;"></i>
+                            <i class="fas fa-star star" data-rating="2"
+                                style="font-size: var(--text-4xl); color: var(--neutral-300); cursor: pointer; transition: all 0.2s;"></i>
+                            <i class="fas fa-star star" data-rating="3"
+                                style="font-size: var(--text-4xl); color: var(--neutral-300); cursor: pointer; transition: all 0.2s;"></i>
+                            <i class="fas fa-star star" data-rating="4"
+                                style="font-size: var(--text-4xl); color: var(--neutral-300); cursor: pointer; transition: all 0.2s;"></i>
+                            <i class="fas fa-star star" data-rating="5"
+                                style="font-size: var(--text-4xl); color: var(--neutral-300); cursor: pointer; transition: all 0.2s;"></i>
+                        </div>
+                    </div>
+                    <p class="form-help" id="ratingText"
+                        style="font-size: var(--text-base); font-weight: var(--font-medium); color: var(--text-secondary);">
+                        Click to rate</p>
+                </div>
+
+                <!-- Review Text -->
+                <div class="form-group">
+                    <label class="form-label" for="review_text">
+                        <i class="fas fa-comment"></i> Your Review (Optional)
+                    </label>
+                    <textarea class="form-textarea" id="review_text" name="review_text" rows="4"
+                        placeholder="Share your experience working with this person..."></textarea>
+                </div>
+
+                <!-- Detailed Ratings (Optional) -->
+                <div
+                    style="background: var(--bg-secondary); padding: var(--space-6); border-radius: var(--radius-xl); margin-bottom: var(--space-6);">
+                    <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-4);">Detailed Ratings (Optional)
+                    </h3>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Punctuality -->
+                        <div class="form-group">
+                            <label class="form-label" for="punctuality_rating">
+                                <i class="fas fa-clock"></i> Punctuality
+                            </label>
+                            <select class="form-select" id="punctuality_rating" name="punctuality_rating">
+                                <option value="">Not rated</option>
+                                <option value="1">1 - Poor</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="3">3 - Good</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <!-- Quality -->
+                        <div class="form-group">
+                            <label class="form-label" for="quality_rating">
+                                <i class="fas fa-award"></i> Quality of Work
+                            </label>
+                            <select class="form-select" id="quality_rating" name="quality_rating">
+                                <option value="">Not rated</option>
+                                <option value="1">1 - Poor</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="3">3 - Good</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <!-- Communication -->
+                        <div class="form-group">
+                            <label class="form-label" for="communication_rating">
+                                <i class="fas fa-comments"></i> Communication
+                            </label>
+                            <select class="form-select" id="communication_rating" name="communication_rating">
+                                <option value="">Not rated</option>
+                                <option value="1">1 - Poor</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="3">3 - Good</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <!-- Professionalism -->
+                        <div class="form-group">
+                            <label class="form-label" for="professionalism_rating">
+                                <i class="fas fa-user-tie"></i> Professionalism
+                            </label>
+                            <select class="form-select" id="professionalism_rating" name="professionalism_rating">
+                                <option value="">Not rated</option>
+                                <option value="1">1 - Poor</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="3">3 - Good</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: var(--space-3); justify-content: flex-end;">
+                    <a href="{{ url_for('client_dashboard') }}" class="btn btn-outline">
+                        Skip for Now
+                    </a>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i> Submit Rating
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Star rating functionality
+    const stars = document.querySelectorAll('.star');
+    const ratingText = document.getElementById('ratingText');
+    const ratingLabels = ['Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+    let selectedRating = 0;
+
+    stars.forEach(star => {
+        star.addEventListener('click', function () {
+            selectedRating = parseInt(this.getAttribute('data-rating'));
+            updateStars(selectedRating);
+            document.getElementById('star' + selectedRating).checked = true;
+            ratingText.textContent = ratingLabels[selectedRating - 1];
+            ratingText.style.color = 'var(--warning)';
+        });
+
+        star.addEventListener('mouseenter', function () {
+            const rating = parseInt(this.getAttribute('data-rating'));
+            updateStars(rating);
+        });
+    });
+
+    document.querySelector('.star-rating').addEventListener('mouseleave', function () {
+        updateStars(selectedRating);
+    });
+
+    function updateStars(rating) {
+        stars.forEach((star, index) => {
+            if (index < rating) {
+                star.style.color = 'var(--warning)';
+                star.style.transform = 'scale(1.1)';
+            } else {
+                star.style.color = 'var(--neutral-300)';
+                star.style.transform = 'scale(1)';
+            }
+        });
+    }
+
+    // Form validation
+    document.getElementById('ratingForm').addEventListener('submit', function (e) {
+        if (selectedRating === 0) {
+            e.preventDefault();
+            alert('Please select a rating before submitting.');
+            return false;
+        }
+    });
+</script>
+{% endblock %}

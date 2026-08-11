@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Choose Your Path - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section"
+    style="min-height: 100vh; display: flex; align-items: center; padding-top: 100px; background: var(--bg-secondary);">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="text-center" style="margin-bottom: var(--space-12);">
+                <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">Welcome to Gig Works!</h1>
+                <p style="font-size: var(--text-lg); color: var(--text-secondary);">Choose how you want to join our
+                    platform</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('select_user_type') }}">
+                <div class="grid grid-cols-2 gap-8">
+                    <!-- Worker Option -->
+                    <label class="user-type-selection-card" for="typeWorker">
+                        <input type="radio" name="user_type" value="worker" id="typeWorker" required>
+                        <div class="user-type-selection-content">
+                            <div class="user-type-icon" style="background: var(--gradient-primary);">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-3);">Join as a Worker</h2>
+                            <p style="color: var(--text-secondary); margin-bottom: var(--space-6);">
+                                Find flexible gig opportunities, work on your schedule, and get paid securely for your
+                                skills.
+                            </p>
+                            <ul style="text-align: left; color: var(--text-secondary); margin-bottom: var(--space-6);">
+                                <li style="margin-bottom: var(--space-2);">
+                                    <i class="fas fa-check" style="color: var(--success);"></i>
+                                    Browse thousands of gigs
+                                </li>
+                                <li style="margin-bottom: var(--space-2);">
+                                    <i class="fas fa-check" style="color: var(--success);"></i>
+                                    Work on your own schedule
+                                </li>
+                                <li style="margin-bottom: var(--space-2);">
+                                    <i class="fas fa-check" style="color: var(--success);"></i>
+                                    Get paid securely
+                                </li>
+                                <li>
+                                    <i class="fas fa-check" style="color: var(--success);"></i>
+                                    Build your reputation
+                                </li>
+                            </ul>
+                            <div class="selection-indicator">
+                                <i class="fas fa-check-circle"></i>
+                                Selected
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Client Option -->
+                    <label class="user-type-selection-card" for="typeClient">
+                        <input type="radio" name="user_type" value="client" id="typeClient" required>
+                        <div class="user-type-selection-content">
+                            <div class="user-type-icon" style="background: var(--gradient-secondary);">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-3);">Join as a Client</h2>
+                            <p style="color: var(--text-secondary); margin-bottom: var(--space-6);">
+                                Post jobs, find qualified workers, and get your projects done quickly and efficiently.
+                            </p>
+                            <ul style="text-align: left; color: var(--text-secondary); margin-bottom: var(--space-6);">
+                                <li style="margin-bottom: var(--space-2);">
+                                    <i class="fas fa-check" style="color: var(--success);"></i>
+                                    Post unlimited jobs
+                                </li>
+                                <li style="margin-bottom: var(--space-2);">
+                                    <i class="fas fa-check" style="color: var(--success);"></i>
+                                    Access verified workers
+                                </li>
+                                <li style="margin-bottom: var(--space-2);">
+                                    <i class="fas fa-check" style="color: var(--success);"></i>
+                                    Secure payment system
+                                </li>
+                                <li>
+                                    <i class="fas fa-check" style="color: var(--success);"></i>
+                                    Real-time communication
+                                </li>
+                            </ul>
+                            <div class="selection-indicator">
+                                <i class="fas fa-check-circle"></i>
+                                Selected
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <div style="text-align: center; margin-top: var(--space-12);">
+                    <button type="submit" class="btn btn-primary btn-lg" style="min-width: 250px;">
+                        <i class="fas fa-arrow-right"></i>
+                        Continue to Profile Setup
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .user-type-selection-card {
+        border: 3px solid var(--border-color);
+        border-radius: var(--radius-2xl);
+        padding: var(--space-10);
+        text-align: center;
+        cursor: pointer;
+        transition: all var(--transition-base);
+        position: relative;
+        background: white;
+        display: block;
+        height: 100%;
+    }
+
+    .user-type-selection-card input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .user-type-selection-card:hover {
+        border-color: var(--primary-500);
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-2xl);
+    }
+
+    .user-type-selection-card:has(input[type="radio"]:checked) {
+        border-color: var(--primary-600);
+        border-width: 3px;
+        background: linear-gradient(to bottom, var(--primary-50), white);
+        box-shadow: 0 0 0 4px var(--primary-100);
+    }
+
+    .user-type-icon {
+        width: 100px;
+        height: 100px;
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto var(--space-6);
+        color: white;
+        font-size: var(--text-4xl);
+    }
+
+    .selection-indicator {
+        opacity: 0;
+        color: var(--primary-600);
+        font-weight: var(--font-bold);
+        font-size: var(--text-lg);
+        transition: opacity var(--transition-base);
+    }
+
+    .user-type-selection-card:has(input[type="radio"]:checked) .selection-indicator {
+        opacity: 1;
+    }
+
+    [data-theme="dark"] .user-type-selection-card {
+        background: var(--bg-primary);
+    }
+
+    [data-theme="dark"] .user-type-selection-card:has(input[type="radio"]:checked) {
+        background: linear-gradient(to bottom, var(--primary-900), var(--bg-primary));
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add click animation
+    document.querySelectorAll('.user-type-selection-card').forEach(card => {
+        card.addEventListener('click', function () {
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+</script>
+{% endblock %}

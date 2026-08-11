@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Jobs - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh; background: var(--bg-secondary);">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: var(--space-12);">
+            <h1 style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">Find Your Next Gig</h1>
+            <p style="font-size: var(--text-xl); color: var(--text-secondary);">Browse thousands of opportunities
+                matching your skills</p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="card" style="margin-bottom: var(--space-8); padding: var(--space-6);">
+            <div style="display: grid; grid-template-columns: 1fr auto; gap: var(--space-4);">
+                <input type="text" class="form-input" placeholder="Search jobs by title, category, or location...">
+                <button class="btn btn-primary">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Job Listings -->
+        <div class="grid grid-cols-1 gap-6">
+            {% if jobs %}
+            {% for job in jobs %}
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-3);">{{ job.job_title }}</h3>
+                        <div
+                            style="display: flex; gap: var(--space-6); margin-bottom: var(--space-4); color: var(--text-secondary);">
+                            <span><i class="fas fa-map-marker-alt"></i> {{ job.location_text }}</span>
+                            <span><i class="fas fa-calendar"></i> {{ job.start_date }}</span>
+                            <span><i class="fas fa-clock"></i> {{ job.payment_type }}</span>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">{{ job.description[:200]
+                            }}...</p>
+                        <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+                            {% if job.required_skills %}
+                            {% for skill in job.required_skills[:5] %}
+                            <span class="badge badge-primary">{{ skill }}</span>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div
+                            style="font-size: var(--text-3xl); font-weight: var(--font-bold); color: var(--primary-600); margin-bottom: var(--space-3);">
+                            ₹{{ job.payment_amount }}
+                        </div>
+                        <a href="{{ url_for('job_detail', job_id=job.job_id) }}" class="btn btn-primary">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="card text-center" style="padding: var(--space-16);">
+                <i class="fas fa-briefcase"
+                    style="font-size: var(--text-6xl); color: var(--text-tertiary); margin-bottom: var(--space-6);"></i>
+                <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-3);">No jobs found</h3>
+                <p style="color: var(--text-secondary);">Check back later for new opportunities!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

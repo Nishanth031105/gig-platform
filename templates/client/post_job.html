@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Post a Job - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh; background: var(--bg-secondary);">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="card" style="padding: var(--space-12);">
+                <div style="margin-bottom: var(--space-8);">
+                    <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-3);">Post a New Job</h1>
+                    <p style="color: var(--text-secondary); font-size: var(--text-lg);">Fill in the details to find the
+                        perfect workers for your project</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('post_job') }}" enctype="multipart/form-data">
+                    <!-- Job Title -->
+                    <div class="form-group">
+                        <label class="form-label" for="jobTitle">
+                            <i class="fas fa-briefcase"></i> Job Title *
+                        </label>
+                        <input type="text" class="form-input" id="jobTitle" name="job_title"
+                            placeholder="e.g., Event Staff for Wedding" required>
+                    </div>
+
+                    <!-- Job Category -->
+                    <div class="form-group">
+                        <label class="form-label" for="jobCategory">
+                            <i class="fas fa-tag"></i> Job Category *
+                        </label>
+                        <select class="form-select" id="jobCategory" name="job_category" required>
+                            <option value="">Select a category</option>
+                            <option value="Registration Work">Registration Work</option>
+                            <option value="Corporate">Corporate</option>
+                            <option value="Event Support">Event Support</option>
+                            <option value="Promotion Activities">Promotion Activities</option>
+                            <option value="Client Helping">Client Helping</option>
+                            <option value="Distribution Works">Distribution Works</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label" for="description">
+                            <i class="fas fa-align-left"></i> Job Description *
+                        </label>
+                        <textarea class="form-textarea" id="description" name="description" rows="6"
+                            placeholder="Describe the job, requirements, and what workers will be doing..."
+                            required></textarea>
+                        <p class="form-help">Be as detailed as possible to attract the right candidates</p>
+                    </div>
+
+                    <!-- Required Skills -->
+                    <div class="form-group">
+                        <label class="form-label" for="skills">
+                            <i class="fas fa-star"></i> Required Skills
+                        </label>
+                        <input type="text" class="form-input" id="skills" name="required_skills"
+                            placeholder="e.g., Customer Service, Communication, Physical Fitness (comma-separated)">
+                        <p class="form-help">Enter skills separated by commas</p>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label class="form-label" for="location">
+                            <i class="fas fa-map-marker-alt"></i> Job Location *
+                        </label>
+                        <input type="text" class="form-input" id="location" name="location_text"
+                            placeholder="e.g., Mumbai, Maharashtra" required>
+                    </div>
+
+                    <!-- Single Date Field + Times -->
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-6); margin-bottom: var(--space-6);">
+                        <div class="form-group">
+                            <label class="form-label" for="jobDate">
+                                <i class="fas fa-calendar"></i> Job Date *
+                            </label>
+                            <input type="date" class="form-input" id="jobDate" name="job_date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="startTime">
+                                <i class="fas fa-clock"></i> Start Time
+                            </label>
+                            <input type="time" class="form-input" id="startTime" name="start_time">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="endTime">
+                                <i class="fas fa-clock"></i> End Time
+                            </label>
+                            <input type="time" class="form-input" id="endTime" name="end_time">
+                        </div>
+                    </div>
+
+                    <!-- Workers Needed -->
+                    <div class="form-group">
+                        <label class="form-label" for="workersNeeded">
+                            <i class="fas fa-users"></i> Number of Workers Needed *
+                        </label>
+                        <input type="number" class="form-input" id="workersNeeded" name="workers_needed" min="1"
+                            value="1" required>
+                    </div>
+
+                    <!-- Payment Amount (no type) -->
+                    <div class="form-group">
+                        <label class="form-label" for="paymentAmount">
+                            <i class="fas fa-rupee-sign"></i> Payment Amount (₹) *
+                        </label>
+                        <input type="number" class="form-input" id="paymentAmount" name="payment_amount" min="0"
+                            step="0.01" placeholder="e.g., 5000" required>
+                        <p class="form-help">Total payment for the job</p>
+                    </div>
+
+                    <!-- Special Requirements -->
+                    <div class="form-group">
+                        <label class="form-label" for="specialRequirements">
+                            <i class="fas fa-exclamation-circle"></i> Special Requirements
+                        </label>
+                        <textarea class="form-textarea" id="specialRequirements" name="special_requirements" rows="3"
+                            placeholder="Any special instructions or requirements..."></textarea>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div style="display: flex; gap: var(--space-4); margin-top: var(--space-8);">
+                        <button type="submit" name="action" value="publish" class="btn btn-primary btn-lg"
+                            style="flex: 1;">
+                            <i class="fas fa-paper-plane"></i>
+                            Publish Job
+                        </button>
+                        <button type="submit" name="action" value="draft" class="btn btn-outline btn-lg"
+                            style="flex: 1;">
+                            <i class="fas fa-save"></i>
+                            Save as Draft
+                        </button>
+                        <a href="{{ url_for('client_dashboard') }}" class="btn btn-ghost btn-lg">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('jobDate').setAttribute('min', today);
+</script>
+{% endblock %}

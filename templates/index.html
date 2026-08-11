@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+
+{% block title %}Gig Works - Find Your Next Opportunity or Hire Skilled Workers{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-shapes">
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-shape hero-shape-2"></div>
+        <div class="hero-shape hero-shape-3"></div>
+    </div>
+
+    <div class="hero-content">
+        <h1 class="hero-title">
+            Find Your Next <span class="highlight">Opportunity</span><br>
+            Or Hire <span class="highlight">Skilled Workers</span>
+        </h1>
+        <p class="hero-subtitle">
+            Connect with thousands of verified workers for events, promotions, and operational tasks.<br>
+            Get hired instantly or find the perfect talent for your project.
+        </p>
+
+        <div class="hero-cta">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg"
+                style="font-size: var(--text-xl); padding: var(--space-4) var(--space-8);">
+                <i class="fas fa-rocket"></i>
+                Get Started
+            </a>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="trust-indicators">
+            <div class="trust-indicator">
+                <i class="fas fa-shield-alt"></i>
+                <span>100% Verified Users</span>
+            </div>
+            <div class="trust-indicator">
+                <i class="fas fa-lock"></i>
+                <span>Secure Payments</span>
+            </div>
+            <div class="trust-indicator">
+                <i class="fas fa-star"></i>
+                <span>Rated 4.8/5</span>
+            </div>
+        </div>
+
+        <!-- Live Statistics -->
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-number" data-count="5000">0</span>
+                <span class="hero-stat-label">Active Workers</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-number" data-count="2500">0</span>
+                <span class="hero-stat-label">Jobs Posted</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-number" data-count="98">0</span>
+                <span class="hero-stat-label">Success Rate %</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator"
+        onclick="document.getElementById('how-it-works').scrollIntoView({behavior: 'smooth'})">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section" id="how-it-works" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: var(--space-16);">
+            <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">How It Works</h2>
+            <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Get started in three simple steps. Whether you're looking for work or hiring, we make it easy.
+            </p>
+        </div>
+
+        <!-- For Workers -->
+        <div style="margin-bottom: var(--space-20);">
+            <h3
+                style="text-align: center; font-size: var(--text-2xl); margin-bottom: var(--space-12); color: var(--primary-600);">
+                <i class="fas fa-user-tie"></i> For Workers
+            </h3>
+            <div class="grid grid-cols-3 gap-8">
+                <div class="card text-center">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--gradient-primary); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6); color: white; font-size: var(--text-3xl);">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">1. Create Profile</h4>
+                    <p style="color: var(--text-secondary);">Sign up and build your professional profile with skills,
+                        experience, and availability.</p>
+                </div>
+
+                <div class="card text-center">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--gradient-ocean); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6); color: white; font-size: var(--text-3xl);">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">2. Find Jobs</h4>
+                    <p style="color: var(--text-secondary);">Browse thousands of gigs matching your skills and location.
+                        Apply with one click.</p>
+                </div>
+
+                <div class="card text-center">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--gradient-success); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6); color: white; font-size: var(--text-3xl);">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">3. Get Paid</h4>
+                    <p style="color: var(--text-secondary);">Complete the job and receive secure payment directly to
+                        your account.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- For Clients -->
+        <div>
+            <h3
+                style="text-align: center; font-size: var(--text-2xl); margin-bottom: var(--space-12); color: var(--secondary-600);">
+                <i class="fas fa-briefcase"></i> For Clients
+            </h3>
+            <div class="grid grid-cols-3 gap-8">
+                <div class="card text-center">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--gradient-purple); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6); color: white; font-size: var(--text-3xl);">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">1. Post a Job</h4>
+                    <p style="color: var(--text-secondary);">Describe your requirements, set the pay, and publish your
+                        job listing in minutes.</p>
+                </div>
+
+                <div class="card text-center">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--gradient-warm); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6); color: white; font-size: var(--text-3xl);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">2. Review Applicants</h4>
+                    <p style="color: var(--text-secondary);">Browse verified worker profiles, check ratings, and select
+                        the best candidates.</p>
+                </div>
+
+                <div class="card text-center">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--gradient-sunset); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6); color: white; font-size: var(--text-3xl);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">3. Get It Done</h4>
+                    <p style="color: var(--text-secondary);">Workers complete your task, and you release payment upon
+                        satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: var(--space-16);">
+            <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">Why Choose Gig Works?</h2>
+            <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                We provide the best platform for connecting workers and clients with powerful features.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-8">
+            <div class="card">
+                <div style="font-size: var(--text-4xl); color: var(--primary-600); margin-bottom: var(--space-4);">
+                    <i class="fas fa-shield-check"></i>
+                </div>
+                <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Verified Users</h4>
+                <p style="color: var(--text-secondary);">All workers and clients undergo rigorous verification for your
+                    safety and peace of mind.</p>
+            </div>
+
+            <div class="card">
+                <div style="font-size: var(--text-4xl); color: var(--secondary-600); margin-bottom: var(--space-4);">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Instant Matching</h4>
+                <p style="color: var(--text-secondary);">AI-powered job recommendations connect you with the perfect
+                    opportunities or candidates.</p>
+            </div>
+
+            <div class="card">
+                <div style="font-size: var(--text-4xl); color: var(--accent-green); margin-bottom: var(--space-4);">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Secure Payments</h4>
+                <p style="color: var(--text-secondary);">Escrow system ensures payment protection for both workers and
+                    clients.</p>
+            </div>
+
+            <div class="card">
+                <div style="font-size: var(--text-4xl); color: var(--accent-purple); margin-bottom: var(--space-4);">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Real-Time Chat</h4>
+                <p style="color: var(--text-secondary);">Communicate instantly with workers or clients through our
+                    built-in messaging system.</p>
+            </div>
+
+            <div class="card">
+                <div style="font-size: var(--text-4xl); color: var(--accent-orange); margin-bottom: var(--space-4);">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Rating System</h4>
+                <p style="color: var(--text-secondary);">Build your reputation with verified reviews and ratings from
+                    completed jobs.</p>
+            </div>
+
+            <div class="card">
+                <div style="font-size: var(--text-4xl); color: var(--accent-pink); margin-bottom: var(--space-4);">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h4 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">Mobile Friendly</h4>
+                <p style="color: var(--text-secondary);">Access the platform anywhere, anytime with our responsive
+                    mobile-first design.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Job Categories Section -->
+<section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: var(--space-16);">
+            <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">Popular Job Categories</h2>
+            <p style="font-size: var(--text-lg); color: var(--text-secondary);">
+                Explore opportunities across various industries and skill sets.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-6">
+            <div class="card text-center" style="cursor: pointer; transition: all var(--transition-base);">
+                <div style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">🎉</div>
+                <h5 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Event Staff</h5>
+                <p style="font-size: var(--text-sm); color: var(--text-tertiary);">1,234 jobs</p>
+            </div>
+
+            <div class="card text-center" style="cursor: pointer; transition: all var(--transition-base);">
+                <div style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">📢</div>
+                <h5 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Promoters</h5>
+                <p style="font-size: var(--text-sm); color: var(--text-tertiary);">856 jobs</p>
+            </div>
+
+            <div class="card text-center" style="cursor: pointer; transition: all var(--transition-base);">
+                <div style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">🚚</div>
+                <h5 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Delivery</h5>
+                <p style="font-size: var(--text-sm); color: var(--text-tertiary);">2,103 jobs</p>
+            </div>
+
+            <div class="card text-center" style="cursor: pointer; transition: all var(--transition-base);">
+                <div style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">💻</div>
+                <h5 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Data Entry</h5>
+                <p style="font-size: var(--text-sm); color: var(--text-tertiary);">567 jobs</p>
+            </div>
+
+            <div class="card text-center" style="cursor: pointer; transition: all var(--transition-base);">
+                <div style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">📸</div>
+                <h5 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Photography</h5>
+                <p style="font-size: var(--text-sm); color: var(--text-tertiary);">432 jobs</p>
+            </div>
+
+            <div class="card text-center" style="cursor: pointer; transition: all var(--transition-base);">
+                <div style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">🎨</div>
+                <h5 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Design</h5>
+                <p style="font-size: var(--text-sm); color: var(--text-tertiary);">789 jobs</p>
+            </div>
+
+            <div class="card text-center" style="cursor: pointer; transition: all var(--transition-base);">
+                <div style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">🏗️</div>
+                <h5 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Labor Work</h5>
+                <p style="font-size: var(--text-sm); color: var(--text-tertiary);">1,456 jobs</p>
+            </div>
+
+            <div class="card text-center" style="cursor: pointer; transition: all var(--transition-base);">
+                <div style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">➕</div>
+                <h5 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">More</h5>
+                <p style="font-size: var(--text-sm); color: var(--text-tertiary);">View all</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section" style="background: var(--gradient-hero); color: white; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: var(--text-4xl); margin-bottom: var(--space-6); color: white;">Ready to Get Started?</h2>
+        <p
+            style="font-size: var(--text-xl); margin-bottom: var(--space-8); opacity: 0.95; max-width: 700px; margin-left: auto; margin-right: auto;">
+            Join thousands of workers and clients who trust Gig Works for their temporary staffing needs.
+        </p>
+        <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('signup') }}" class="btn btn-white btn-lg">
+                <i class="fas fa-rocket"></i>
+                Create Free Account
+            </a>
+            <a href="{{ url_for('browse_jobs') }}" class="btn btn-outline btn-lg"
+                style="border-color: white; color: white;">
+                <i class="fas fa-search"></i>
+                Browse Jobs
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .flash-messages {
+        position: fixed;
+        top: 80px;
+        right: var(--space-6);
+        z-index: var(--z-tooltip);
+        max-width: 400px;
+    }
+
+    .alert-close {
+        background: none;
+        border: none;
+        color: inherit;
+        cursor: pointer;
+        margin-left: var(--space-4);
+        opacity: 0.7;
+        transition: opacity var(--transition-fast);
+    }
+
+    .alert-close:hover {
+        opacity: 1;
+    }
+
+    .notification-icon {
+        position: relative;
+        cursor: pointer;
+        padding: var(--space-2);
+    }
+
+    .notification-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--error);
+        color: white;
+        font-size: 10px;
+        font-weight: var(--font-bold);
+        padding: 2px 6px;
+        border-radius: var(--radius-full);
+        min-width: 18px;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animated Counter
+    function animateCounter(element) {
+        const target = parseInt(element.getAttribute('data-count'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                element.textContent = target.toLocaleString();
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(current).toLocaleString();
+            }
+        }, 16);
+    }
+
+    // Trigger counters when in view
+    const counters = document.querySelectorAll('.hero-stat-number');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => observer.observe(counter));
+
+    // Card hover effects
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mouseenter', function () {
+            this.style.transform = 'translateY(-8px)';
+        });
+
+        card.addEventListener('mouseleave', function () {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+{% endblock %}

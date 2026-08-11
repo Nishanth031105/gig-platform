@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh;">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: var(--space-16);">
+            <h1 style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">About Gig Works</h1>
+            <p style="font-size: var(--text-xl); color: var(--text-secondary); max-width: 800px; margin: 0 auto;">
+                Connecting talent with opportunity, one gig at a time.
+            </p>
+        </div>
+
+        <div class="card" style="padding: var(--space-12); margin-bottom: var(--space-12);">
+            <h2 style="margin-bottom: var(--space-6);">Our Mission</h2>
+            <p style="font-size: var(--text-lg); line-height: var(--leading-relaxed); color: var(--text-secondary);">
+                At Gig Works, we're on a mission to revolutionize the way people find temporary work and hire skilled
+                workers.
+                We believe that everyone deserves access to flexible work opportunities, and every business should have
+                access
+                to reliable, verified talent when they need it most.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-8" style="margin-bottom: var(--space-16);">
+            <div class="card text-center">
+                <div style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">🎯</div>
+                <h3 style="margin-bottom: var(--space-3);">Our Vision</h3>
+                <p style="color: var(--text-secondary);">To become the most trusted platform for on-demand gig work
+                    globally.</p>
+            </div>
+
+            <div class="card text-center">
+                <div style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">💡</div>
+                <h3 style="margin-bottom: var(--space-3);">Innovation</h3>
+                <p style="color: var(--text-secondary);">Leveraging AI and technology to match the right talent with the
+                    right opportunities.</p>
+            </div>
+
+            <div class="card text-center">
+                <div style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">🤝</div>
+                <h3 style="margin-bottom: var(--space-3);">Trust</h3>
+                <p style="color: var(--text-secondary);">Building a community based on verified users, secure payments,
+                    and transparent reviews.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

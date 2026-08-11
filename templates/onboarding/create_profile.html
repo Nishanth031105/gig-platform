@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}Create Your Profile - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section"
+    style="min-height: 100vh; display: flex; align-items: center; padding-top: 100px; background: var(--bg-secondary);">
+    <div class="container">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="card" style="padding: var(--space-12);">
+                <div class="text-center" style="margin-bottom: var(--space-8);">
+                    <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-3);">
+                        Create Your {% if user_type == 'worker' %}Worker{% else %}Client{% endif %} Profile
+                    </h1>
+                    <p style="color: var(--text-secondary);">Tell us about yourself to get started</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('create_profile') }}" enctype="multipart/form-data"
+                    id="profileForm">
+                    <input type="hidden" name="user_type" value="{{ user_type }}">
+
+                    <!-- Profile Photo -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-camera"></i> Profile Photo
+                        </label>
+                        <div style="display: flex; align-items: center; gap: var(--space-6);">
+                            <div id="photoPreview"
+                                style="width: 120px; height: 120px; border-radius: var(--radius-full); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 3px solid var(--border-color);">
+                                <i class="fas fa-user"
+                                    style="font-size: var(--text-4xl); color: var(--text-tertiary);"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <input type="file" id="profilePhoto" name="profile_photo" accept="image/*"
+                                    class="form-input" onchange="previewPhoto(this)">
+                                <p class="form-help">Upload a clear photo of yourself (JPG, PNG, max 5MB)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label class="form-label" for="age">
+                            <i class="fas fa-calendar"></i> Age
+                        </label>
+                        <input type="number" class="form-input" id="age" name="age" placeholder="25" min="18" max="100"
+                            required>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label class="form-label" for="location">
+                            <i class="fas fa-map-marker-alt"></i> Location
+                        </label>
+                        <input type="text" class="form-input" id="location" name="location"
+                            placeholder="Mumbai, Maharashtra" required>
+                    </div>
+
+                    <!-- Bio -->
+                    <div class="form-group">
+                        <label class="form-label" for="bio">
+                            <i class="fas fa-align-left"></i> Bio
+                        </label>
+                        <textarea class="form-input" id="bio" name="bio" rows="4"
+                            placeholder="Tell us about yourself, your experience, and what makes you great..."></textarea>
+                        <p class="form-help"><span id="bioCount">0</span>/500 characters</p>
+                    </div>
+
+                    {% if user_type == 'worker' %}
+                    <!-- Worker-specific fields -->
+
+                    <!-- Skills -->
+                    <div class="form-group">
+                        <label class="form-label" for="skills">
+                            <i class="fas fa-tasks"></i> Skills
+                        </label>
+                        <input type="text" class="form-input" id="skills" name="skills"
+                            placeholder="Event Management, Promotion, Customer Service (comma separated)">
+                        <p class="form-help">Add your skills separated by commas</p>
+                    </div>
+
+                    <!-- Experience Years -->
+                    <div class="form-group">
+                        <label class="form-label" for="experience">
+                            <i class="fas fa-briefcase"></i> Years of Experience
+                        </label>
+                        <select class="form-input" id="experience" name="experience_years">
+                            <option value="">Select experience</option>
+                            <option value="0">Less than 1 year</option>
+                            <option value="1">1-2 years</option>
+                            <option value="3">3-5 years</option>
+                            <option value="6">6-10 years</option>
+                            <option value="11">More than 10 years</option>
+                        </select>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-group">
+                        <label class="form-label" for="education">
+                            <i class="fas fa-graduation-cap"></i> Education
+                        </label>
+                        <input type="text" class="form-input" id="education" name="education"
+                            placeholder="Bachelor's Degree in Business">
+                    </div>
+
+                    <!-- Hourly Rate -->
+                    <div class="form-group">
+                        <label class="form-label" for="hourlyRate">
+                            <i class="fas fa-rupee-sign"></i> Expected Hourly Rate (₹)
+                        </label>
+                        <input type="number" class="form-input" id="hourlyRate" name="hourly_rate" placeholder="500"
+                            min="0" step="50">
+                    </div>
+
+                    {% else %}
+                    <!-- Client-specific fields -->
+
+                    <!-- Company Name -->
+                    <div class="form-group">
+                        <label class="form-label" for="companyName">
+                            <i class="fas fa-building"></i> Company Name (Optional)
+                        </label>
+                        <input type="text" class="form-input" id="companyName" name="company_name"
+                            placeholder="ABC Corporation">
+                    </div>
+
+                    <!-- Industry -->
+                    <div class="form-group">
+                        <label class="form-label" for="industry">
+                            <i class="fas fa-industry"></i> Industry
+                        </label>
+                        <select class="form-input" id="industry" name="industry">
+                            <option value="">Select industry</option>
+                            <option value="Events & Weddings">Events & Weddings</option>
+                            <option value="Retail">Retail</option>
+                            <option value="Hospitality">Hospitality</option>
+                            <option value="Marketing & Advertising">Marketing & Advertising</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Education">Education</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Real Estate">Real Estate</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Business Registration -->
+                    <div class="form-group">
+                        <label class="form-label" for="businessReg">
+                            <i class="fas fa-file-contract"></i> Business Registration Number (Optional)
+                        </label>
+                        <input type="text" class="form-input" id="businessReg" name="business_registration"
+                            placeholder="GST/Company Registration Number">
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group">
+                        <label class="form-label" for="address">
+                            <i class="fas fa-home"></i> Business Address
+                        </label>
+                        <textarea class="form-input" id="address" name="address" rows="3"
+                            placeholder="Enter your business address"></textarea>
+                    </div>
+                    {% endif %}
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-full btn-lg">
+                        <i class="fas fa-check-circle"></i>
+                        Complete Profile Setup
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    #photoPreview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function previewPhoto(input) {
+        const preview = document.getElementById('photoPreview');
+        const file = input.files[0];
+
+        if (file) {
+            // Check file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                input.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.innerHTML = '<img src="' + e.target.result + '" alt="Profile preview">';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Bio character counter
+    const bioInput = document.getElementById('bio');
+    const bioCount = document.getElementById('bioCount');
+
+    if (bioInput) {
+        bioInput.addEventListener('input', function () {
+            const length = this.value.length;
+            bioCount.textContent = length;
+
+            if (length > 500) {
+                this.value = this.value.substring(0, 500);
+                bioCount.textContent = 500;
+            }
+        });
+    }
+</script>
+{% endblock %}

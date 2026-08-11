@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}{{ worker.user.full_name }} - Worker Profile{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh; background: var(--bg-secondary);">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <!-- Back Button -->
+            <a href="javascript:history.back()" class="btn-back"
+                style="margin-bottom: var(--space-6); display: inline-flex;">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+
+            <!-- Profile Header -->
+            <div class="card" style="padding: var(--space-8); margin-bottom: var(--space-6);">
+                <div style="display: flex; align-items: start; gap: var(--space-6);">
+                    <div style="flex-shrink: 0;">
+                        {% if worker.user.profile_photo %}
+                        <img src="{{ url_for('static', filename=worker.user.profile_photo) }}"
+                            alt="{{ worker.user.full_name }}"
+                            style="width: 120px; height: 120px; border-radius: var(--radius-full); object-fit: cover; border: 4px solid var(--primary-200);">
+                        {% else %}
+                        <div
+                            style="width: 120px; height: 120px; border-radius: var(--radius-full); background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: var(--text-5xl); color: white; font-weight: var(--font-bold);">
+                            {{ worker.user.full_name[0] }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div style="flex: 1;">
+                        <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-2);">{{ worker.user.full_name
+                            }}</h1>
+                        <p
+                            style="color: var(--text-secondary); font-size: var(--text-lg); margin-bottom: var(--space-4);">
+                            {% if worker.location %}
+                            <i class="fas fa-map-marker-alt"></i> {{ worker.location }}
+                            {% endif %}
+                        </p>
+                        <div style="display: flex; gap: var(--space-4); align-items: center;">
+                            <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                <i class="fas fa-star" style="color: var(--warning);"></i>
+                                <span style="font-size: var(--text-xl); font-weight: var(--font-semibold);">{{
+                                    worker.average_rating or '0.0' }}</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                <i class="fas fa-briefcase" style="color: var(--primary-600);"></i>
+                                <span>{{ worker.total_jobs_completed or 0 }} jobs completed</span>
+                            </div>
+                            {% if worker.hourly_rate %}
+                            <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                <i class="fas fa-rupee-sign" style="color: var(--success);"></i>
+                                <span>₹{{ worker.hourly_rate }}/hour</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio -->
+            {% if worker.bio %}
+            <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+                <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">
+                    <i class="fas fa-user"></i> About
+                </h2>
+                <p style="color: var(--text-secondary); line-height: 1.8; white-space: pre-wrap;">{{ worker.bio }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Skills -->
+            {% if worker.skills %}
+            <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+                <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">
+                    <i class="fas fa-tools"></i> Skills
+                </h2>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+                    {% for skill in worker.skills %}
+                    <span
+                        style="padding: var(--space-2) var(--space-4); background: var(--primary-100); color: var(--primary-700); border-radius: var(--radius-lg); font-size: var(--text-sm); font-weight: var(--font-semibold);">
+                        <i class="fas fa-check"></i> {{ skill }}
+                    </span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Experience & Education -->
+            <div class="grid grid-cols-2 gap-6" style="margin-bottom: var(--space-6);">
+                {% if worker.experience_years %}
+                <div class="card" style="padding: var(--space-6);">
+                    <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">
+                        <i class="fas fa-briefcase"></i> Experience
+                    </h3>
+                    <p style="font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--primary-600);">
+                        {{ worker.experience_years }} years
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if worker.education %}
+                <div class="card" style="padding: var(--space-6);">
+                    <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">
+                        <i class="fas fa-graduation-cap"></i> Education
+                    </h3>
+                    <p style="color: var(--text-secondary);">{{ worker.education }}</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Contact Information -->
+            <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+                <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-4);">
+                    <i class="fas fa-address-card"></i> Contact Information
+                </h2>
+                <div style="display: grid; gap: var(--space-3);">
+                    <div style="display: flex; align-items: center; gap: var(--space-3);">
+                        <i class="fas fa-envelope" style="color: var(--primary-600); width: 20px;"></i>
+                        <span>{{ worker.user.email }}</span>
+                    </div>
+                    {% if worker.user.phone %}
+                    <div style="display: flex; align-items: center; gap: var(--space-3);">
+                        <i class="fas fa-phone" style="color: var(--primary-600); width: 20px;"></i>
+                        <span>{{ worker.user.phone }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: var(--space-4); justify-content: center;">
+                <a href="javascript:history.back()" class="btn btn-outline btn-lg btn-icon-text">
+                    <i class="fas fa-arrow-left"></i> Go Back
+                </a>
+                <a href="{{ url_for('chat', user_id=worker.user_id) }}" class="btn btn-primary btn-lg btn-icon-text">
+                    <i class="fas fa-comments"></i> Chat with Worker
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

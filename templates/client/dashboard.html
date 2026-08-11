@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Client Dashboard - Gig Works{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh; background: var(--bg-secondary);">
+    <div class="container">
+        <div style="margin-bottom: var(--space-8);">
+            <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-3);">Welcome, {{ current_user.full_name
+                }}!</h1>
+            <p style="color: var(--text-secondary); font-size: var(--text-lg);">Manage your jobs and find the perfect
+                workers</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-4 gap-6" style="margin-bottom: var(--space-12);">
+            <div class="card action-card">
+                <div style="display: flex; align-items: center; gap: var(--space-4);">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--primary-100); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-size: var(--text-2xl);">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <p
+                            style="color: var(--text-tertiary); font-size: var(--text-sm); margin-bottom: var(--space-1);">
+                            Total Jobs</p>
+                        <h3 style="font-size: var(--text-3xl); margin: 0;">{{ client.total_jobs_posted or 0 }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card action-card">
+                <div style="display: flex; align-items: center; gap: var(--space-4);">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--success-light); opacity: 0.2; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--success); font-size: var(--text-2xl);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p
+                            style="color: var(--text-tertiary); font-size: var(--text-sm); margin-bottom: var(--space-1);">
+                            Active Jobs</p>
+                        <h3 style="font-size: var(--text-3xl); margin: 0;">{{ jobs|selectattr('status', 'equalto',
+                            'open')|list|length }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card action-card">
+                <div style="display: flex; align-items: center; gap: var(--space-4);">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--secondary-100); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--secondary-600); font-size: var(--text-2xl);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <p
+                            style="color: var(--text-tertiary); font-size: var(--text-sm); margin-bottom: var(--space-1);">
+                            Rating</p>
+                        <h3 style="font-size: var(--text-3xl); margin: 0;">{{ client.average_rating or '0.0' }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <a href="{{ url_for('view_profile') }}" class="card action-card" style="text-decoration: none;">
+                <div style="display: flex; align-items: center; gap: var(--space-4);">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--accent-purple); opacity: 0.1; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--accent-purple); font-size: var(--text-2xl);">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div>
+                        <p
+                            style="color: var(--text-tertiary); font-size: var(--text-sm); margin-bottom: var(--space-1);">
+                            Profile</p>
+                        <h3 style="font-size: var(--text-lg); margin: 0;">View & Edit</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-3 gap-6" style="margin-bottom: var(--space-12);">
+            <a href="{{ url_for('post_job') }}" class="card action-card"
+                style="text-decoration: none; text-align: center; padding: var(--space-8);">
+                <i class="fas fa-plus-circle"
+                    style="font-size: var(--text-4xl); color: var(--primary-600); margin-bottom: var(--space-4);"></i>
+                <h3 style="margin-bottom: var(--space-2);">Post a Job</h3>
+                <p style="color: var(--text-secondary);">Create new job listing</p>
+            </a>
+
+            <a href="#" class="card action-card"
+                style="text-decoration: none; text-align: center; padding: var(--space-8);">
+                <i class="fas fa-users"
+                    style="font-size: var(--text-4xl); color: var(--secondary-600); margin-bottom: var(--space-4);"></i>
+                <h3 style="margin-bottom: var(--space-2);">Find Workers</h3>
+                <p style="color: var(--text-secondary);">Browse worker profiles</p>
+            </a>
+
+            <a href="#" class="card action-card"
+                style="text-decoration: none; text-align: center; padding: var(--space-8);">
+                <i class="fas fa-comments"
+                    style="font-size: var(--text-4xl); color: var(--accent-purple); margin-bottom: var(--space-4);"></i>
+                <h3 style="margin-bottom: var(--space-2);">Messages</h3>
+                <p style="color: var(--text-secondary);">Chat with workers</p>
+            </a>
+        </div>
+
+        <!-- Your Jobs -->
+        <div class="card" style="padding: var(--space-8);">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+                <h2 style="margin: 0;">Your Jobs</h2>
+                <a href="{{ url_for('post_job') }}" class="btn btn-primary btn-icon-text">
+                    <i class="fas fa-plus"></i> Post New Job
+                </a>
+            </div>
+
+            {% if jobs %}
+            <div style="display: grid; gap: var(--space-4);">
+                {% for job in jobs %}
+                <div class="card" style="padding: var(--space-6); background: var(--bg-secondary);">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <div
+                                style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2);">
+                                <h3 style="margin: 0;">{{ job.job_title }}</h3>
+                                <span class="status-badge {{ job.status }}">{{ job.status }}</span>
+                            </div>
+                            <p style="color: var(--text-secondary); margin-bottom: var(--space-3);">{{
+                                job.description[:150] }}...</p>
+                            <div
+                                style="display: flex; gap: var(--space-4); color: var(--text-tertiary); font-size: var(--text-sm);">
+                                <span><i class="fas fa-map-marker-alt"></i> {{ job.location_text }}</span>
+                                <span><i class="fas fa-calendar"></i> {{ job.start_date.strftime('%b %d, %Y') if
+                                    job.start_date else 'TBD' }}</span>
+                                <span><i class="fas fa-rupee-sign"></i> {{ job.payment_amount }}</span>
+                                <span><i class="fas fa-users"></i> {{ job.applications|length }} applicants</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: var(--space-2); flex-direction: column;">
+                            <a href="{{ url_for('job_detail', job_id=job.job_id) }}"
+                                class="btn btn-sm btn-outline btn-icon-text">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+                            <a href="{{ url_for('client_view_applications', job_id=job.job_id) }}"
+                                class="btn btn-sm btn-primary btn-icon-text">
+                                <i class="fas fa-users"></i> Applications ({{ job.applications|length }})
+                            </a>
+                        </div>
+                    </div>
+
+                    {% if job.applications %}
+                    {% set active_applications = job.applications|rejectattr('application_status', 'equalto',
+                    'completed')|list %}
+                    {% if active_applications %}
+                    <div
+                        style="margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <h4
+                            style="font-size: var(--text-sm); color: var(--text-tertiary); margin-bottom: var(--space-3); text-transform: uppercase;">
+                            Recent Applicants</h4>
+                        <div style="display: grid; gap: var(--space-3);">
+                            {% for app in active_applications[:3] %}
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--bg-primary); border-radius: var(--radius-lg);">
+                                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                                    <div
+                                        style="width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--primary-100); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-weight: var(--font-bold);">
+                                        {{ app.worker.user.full_name[0] }}
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: var(--font-semibold);">{{ app.worker.user.full_name }}
+                                        </div>
+                                        <div style="font-size: var(--text-sm); color: var(--text-secondary);">Applied {{
+                                            app.applied_at|timeago }}</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: var(--space-2); align-items: center;">
+                                    <span class="status-badge {{ app.application_status }}">{{ app.application_status
+                                        }}</span>
+
+                                    {% if app.application_status == 'pending' %}
+                                    <a href="{{ url_for('view_worker_profile', worker_id=app.worker_id) }}"
+                                        class="btn btn-sm btn-ghost btn-icon-text">
+                                        <i class="fas fa-user"></i> View Profile
+                                    </a>
+                                    <form method="POST" action="/client/applications/{{ app.application_id }}/accept"
+                                        style="margin: 0;">
+                                        <button type="submit" class="btn btn-sm btn-success btn-icon-text">
+                                            <i class="fas fa-check"></i> Approve
+                                        </button>
+                                    </form>
+                                    {% elif app.application_status == 'accepted' %}
+                                    <a href="{{ url_for('chat', user_id=app.worker.user_id) }}"
+                                        class="btn btn-sm btn-primary btn-icon-text">
+                                        <i class="fas fa-comments"></i> Chat
+                                    </a>
+
+                                    {% if app.completed_by_worker and not app.confirmed_by_client %}
+                                    <form method="POST" action="/client/application/{{ app.application_id }}/confirm"
+                                        style="margin: 0;">
+                                        <button type="submit" class="btn btn-sm btn-success btn-icon-text">
+                                            <i class="fas fa-check-circle"></i> Confirm Work
+                                        </button>
+                                    </form>
+                                    {% elif app.confirmed_by_client %}
+                                    <span class="status-badge completed">
+                                        <i class="fas fa-check-double"></i> Work Confirmed
+                                    </span>
+                                    {% endif %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                            {% if active_applications|length > 3 %}
+                            <a href="{{ url_for('client_view_applications', job_id=job.job_id) }}"
+                                style="text-align: center; color: var(--primary-600); font-size: var(--text-sm); padding: var(--space-2);">
+                                View all {{ active_applications|length }} active applications →
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center" style="padding: var(--space-12);">
+                <i class="fas fa-briefcase"
+                    style="font-size: var(--text-5xl); color: var(--text-tertiary); margin-bottom: var(--space-4);"></i>
+                <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">No jobs posted yet. Create your
+                    first job listing!</p>
+                <a href="{{ url_for('post_job') }}" class="btn btn-primary btn-icon-text">
+                    <i class="fas fa-plus"></i> Post Your First Job
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

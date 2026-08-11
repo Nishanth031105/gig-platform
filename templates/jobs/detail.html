@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Job Details - Gig Works{% endblock %}
+{% block content %}
+<section class="section" style="padding-top: 100px; min-height: 100vh; background: var(--bg-secondary);">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="card" style="padding: var(--space-8);">
+                <h1 style="margin-bottom: var(--space-6);">{{ job.job_title }}</h1>
+                <div
+                    style="display: flex; gap: var(--space-6); margin-bottom: var(--space-6); color: var(--text-secondary);">
+                    <span><i class="fas fa-map-marker-alt"></i> {{ job.location_text }}</span>
+                    <span><i class="fas fa-calendar"></i> {{ job.start_date }}</span>
+                    <span><i class="fas fa-rupee-sign"></i> {{ job.payment_amount }}</span>
+                </div>
+                <div class="divider"></div>
+                <h3 style="margin-bottom: var(--space-4);">Job Description</h3>
+                <p
+                    style="color: var(--text-secondary); line-height: var(--leading-relaxed); margin-bottom: var(--space-6);">
+                    {{ job.description }}</p>
+                {% if current_user.is_authenticated and current_user.user_type == 'worker' %}
+                <button class="btn btn-primary btn-lg w-full">
+                    <i class="fas fa-paper-plane"></i>
+                    Apply for this Job
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
