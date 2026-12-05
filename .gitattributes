@@ -1,4 +1,4 @@
 # Show the real backend language on GitHub.
 # HTML/CSS here are Flask templates and styles, so they are left out of the language stats.
-*.html linguist-detectable=false
-*.css  linguist-detectable=false
+*.html linguist-vendored linguist-detectable=false
+*.css linguist-vendored linguist-detectable=false
